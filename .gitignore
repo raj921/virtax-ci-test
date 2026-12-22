@@ -1,0 +1,3 @@
+.env
+.virtax-state/
+cluster.toml

@@ -1,0 +1,23 @@
+name: test
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  virtax:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-26.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./test.sh
+      - name: logs
+        if: failure()
+        run: |
+          sudo journalctl --no-pager -n 150 -u 'virtax-*' || true
+          sudo dmesg | tail -40
+          sudo tail -60 /var/lib/dkms/virtax-host/*/build/make.log || true
